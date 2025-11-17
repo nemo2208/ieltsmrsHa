@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IELTS + File Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">IELTS & Files</div>
+    <div class="controls">
+      <button id="btn-ielts" class="tab-btn active">IELTS</button>
+      <button id="btn-files" class="tab-btn">Files</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- IELTS panel -->
+    <section id="panel-ielts" class="panel">
+      <h2>IELTS Scoring</h2>
+      <div class="mode-row">
+        <label><input type="radio" name="mode" value="speaking" checked> Speaking</label>
+        <label><input type="radio" name="mode" value="writing"> Writing</label>
+      </div>
+
+      <textarea id="ielts-input" placeholder="Nhập bài nói/viết của bạn ở đây..."></textarea>
+
+      <div class="row">
+        <input id="openai-key" placeholder="(TẠM THỜI) Dán OpenAI API Key tại đây (không an toàn cho production)" />
+        <button id="btn-eval" class="primary">Evaluate (AI)</button>
+      </div>
+
+      <section id="ielts-result" class="card hidden">
+        <h3>Kết quả</h3>
+        <div id="ielts-output"></div>
+        <div class="row">
+          <button id="btn-save" class="secondary">Save to history</button>
+          <button id="btn-clear-history" class="danger">Clear history</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>History</h3>
+        <div id="history-list">Chưa có lịch sử.</div>
+      </section>
+    </section>
+
+    <!-- Files panel -->
+    <section id="panel-files" class="panel hidden">
+      <h2>File Manager (Firebase)</h2>
+
+      <div id="fm-auth" class="card">
+        <div id="fm-user">Chưa đăng nhập</div>
+        <div class="row">
+          <button id="fm-login" class="primary">Đăng nhập Google</button>
+          <button id="fm-logout" class="secondary hidden">Đăng xuất</button>
+        </div>
+      </div>
+
+      <div id="fm-uploader" class="card hidden">
+        <label>Chọn file:</label>
+        <input type="file" id="fm-file" />
+        <div class="row">
+          <button id="fm-upload" class="primary">Upload</button>
+        </div>
+        <div id="fm-status"></div>
+      </div>
+
+      <div class="card">
+        <h3>Danh sách file</h3>
+        <div id="fm-list">Đang tải...</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Created by Nemo • Blue theme • Use responsibly</small>
+  </footer>
+
+  <script type="module" src="ielts.js"></script>
+  <script type="module" src="firebase-files.js"></script>
+  <script>
+    // UI: switch panels
+    const btnIelts = document.getElementById('btn-ielts');
+    const btnFiles = document.getElementById('btn-files');
+    const panelIelts = document.getElementById('panel-ielts');
+    const panelFiles = document.getElementById('panel-files');
+
+    btnIelts.onclick = () => {
+      btnIelts.classList.add('active'); btnFiles.classList.remove('active');
+      panelIelts.classList.remove('hidden'); panelFiles.classList.add('hidden');
+    };
+    btnFiles.onclick = () => {
+      btnFiles.classList.add('active'); btnIelts.classList.remove('active');
+      panelFiles.classList.remove('hidden'); panelIelts.classList.add('hidden');
+    };
+  </script>
+</body>
+</html>
